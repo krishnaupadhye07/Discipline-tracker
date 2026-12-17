@@ -420,6 +420,72 @@ nav button.on svg{transform:scale(1.12)}
 @keyframes slam{0%{opacity:0;transform:scale(3)}100%{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sh,.sp{display:none!important}.p3 .nw{opacity:1!important}.txt{opacity:1!important}}
 :lang(hi) *{letter-spacing:0!important}
+
+/* Mind Arena */
+.arena-hero{background:linear-gradient(145deg,color-mix(in srgb,var(--ac) 12%,var(--card)),color-mix(in srgb,var(--ac2) 8%,var(--card)))}
+.arena-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.arena-stat{padding:10px 8px;border-radius:14px;background:var(--bd2);border:1px solid var(--bd);text-align:center}
+.arena-stat b{display:block;font-size:19px;font-weight:800;line-height:1.15}
+.arena-stat small{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.arena-bonus{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:9px 12px;border-radius:13px;background:var(--bd2);font-size:12.5px}
+.arena-bonus.done{background:rgba(16,185,129,.14);color:var(--gr);font-weight:700}
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:480px){.game-grid{grid-template-columns:1fr}}
+.g-pick{
+  text-align:left;width:100%;padding:14px;border-radius:18px;
+  background:var(--card);color:var(--tx);border:1px solid var(--bd);
+  box-shadow:var(--sh);display:flex;flex-direction:column;gap:5px;
+  transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .2s,background .2s
+}
+.g-pick::before{display:none}
+.g-pick:hover{transform:translateY(-2px);filter:none;border-color:color-mix(in srgb,var(--ac) 45%,var(--bd));box-shadow:var(--sh-h)}
+.g-pick.on{
+  border-color:var(--ac);
+  background:linear-gradient(155deg,color-mix(in srgb,var(--ac) 14%,var(--card)),var(--card));
+  box-shadow:0 12px 28px -10px var(--ac-g),inset 0 0 0 1px color-mix(in srgb,var(--ac) 35%,transparent)
+}
+.g-pick-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.g-pick-ic{font-size:20px;line-height:1}
+.g-pick-title{font-weight:800;font-size:14.5px;letter-spacing:-.01em}
+.g-pick-sub{font-size:12px;color:var(--mut);font-weight:500}
+.g-badge{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--bd2);color:var(--mut)}
+.g-badge.done{background:rgba(16,185,129,.16);color:var(--gr)}
+.g-badge.xp{background:var(--ac-g);color:var(--ac)}
+.stage-card{padding:20px;border-color:color-mix(in srgb,var(--ac) 26%,var(--bd))}
+.stage-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.stage-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stage-pill{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--bd2);border:1px solid var(--bd)}
+.stage-bar{height:7px;border-radius:99px;background:var(--bd2);overflow:hidden;margin:10px 0 14px}
+.stage-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ac2),var(--ac));transition:width .1s linear}
+.stage-bar i.low{background:linear-gradient(90deg,var(--ye),var(--rd))}
+.mx-board{display:grid;gap:9px;max-width:300px;margin:14px auto;user-select:none}
+.mx-tile{
+  aspect-ratio:1;border-radius:14px;border:1px solid var(--bd);
+  background:var(--bd2);cursor:pointer;position:relative;padding:0;box-shadow:none;
+  transition:transform .14s cubic-bezier(.34,1.56,.64,1),background .18s,box-shadow .18s,border-color .18s
+}
+.mx-tile::before{display:none}
+.mx-tile:hover:not(:disabled){transform:scale(1.04);filter:none;border-color:var(--ac);box-shadow:none}
+.mx-tile:active:not(:disabled){transform:scale(.94)}
+.mx-tile.lit{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;box-shadow:0 0 22px var(--ac-g),inset 0 0 12px rgba(255,255,255,.3);transform:scale(1.03)}
+.mx-tile.hit{background:linear-gradient(135deg,var(--gr),#34d399);border-color:transparent;box-shadow:0 0 18px rgba(16,185,129,.45)}
+.mx-tile.miss{background:linear-gradient(135deg,var(--rd),#f43f5e);border-color:transparent;animation:mxShake .32s ease}
+@keyframes mxShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.blitz-prompt{
+  text-align:center;padding:22px 14px;border-radius:18px;
+  background:var(--bd2);border:1px solid var(--bd);margin:10px 0 14px;
+  min-height:106px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;user-select:none
+}
+.blitz-q{font-size:32px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.stroop-word{font-size:40px;font-weight:900;letter-spacing:.08em;line-height:1.1;text-shadow:0 4px 18px rgba(0,0,0,.18)}
+.opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;user-select:none}
+.opt-btn{min-height:52px;font-size:16px;font-weight:700;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px}
+.opt-btn.ok{background:linear-gradient(135deg,var(--gr),#059669)!important;color:#fff!important;border-color:transparent!important}
+.opt-btn.bad{background:linear-gradient(135deg,var(--rd),#e11d48)!important;color:#fff!important;border-color:transparent!important;animation:mxShake .3s ease}
+.c-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.logic-q{font-size:16px;font-weight:700;line-height:1.45;margin:6px 0 14px}
+.logic-why{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--bd2);border-left:3px solid var(--ac2);font-size:13.5px;line-height:1.45}
+.game-status{font-size:13.5px;font-weight:600;color:var(--mut);margin-top:12px;min-height:20px;text-align:center}
 </style></head><body>
 <div class="bg-fx"><div class="bg-grid"></div><div class="bg-noise"></div><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
 <canvas id="fx-c"></canvas><div id="hm-tip"></div>
@@ -427,6 +493,7 @@ nav button.on svg{transform:scale(1.12)}
 <script>
 const RANKS=[["Rookie",0,"#a5693b","#e2a56b"],["Silver",10,"#8d96a3","#e5eaf0"],["Gold",20,"#c9921a","#ffe27a"],["Diamond",30,"#1fa7d6","#b6f0ff"],["Heroic",50,"#b3262f","#ff8a5c"],["Elite Heroic",100,"#6a2bd9","#e46bff"],["Master",125,"#8a3ff0","#d8a6ff"],["Crown Master",150,"#d4a017","#fff1a8"]];
 let U,S,tab='today',rs=0,ex={cat:'Food'},_pw={},_justId=null;
+let G_CUR='matrix',G_INT=null,G_TO=[];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -454,7 +521,7 @@ const HI={};`Discipline Tracker=अनुशासन ट्रैकर|Discipl
 |Use the tracker for at least 3 days to get weekly suggestions. Start small: aim to tick even just the easy tasks.=साप्ताहिक सुझावों के लिए कम से कम 3 दिन ट्रैकर इस्तेमाल करें। पहले आसान काम ही टिक करें।|Your 7-day average is=आपका 7 दिन का औसत है|. Amazing consistency!=। कमाल की निरंतरता!|. Solid. Push above 75%.=। बढ़िया। अब 75% से ऊपर जाएँ।|. Low is okay. Try reducing to 3 to 4 easy targets and build up.=। कम होना ठीक है। 3-4 आसान लक्ष्यों से शुरू करें।|Junk food is winning. Do not keep junk at home, and prepare one simple healthy meal daily.=जंक फ़ूड जीत रहा है। घर में जंक न रखें और रोज़ एक सादा हेल्दी खाना बनाएँ।|Log expenses every night before sleeping. It takes 30 seconds.=रोज़ रात सोने से पहले खर्च लिखें। बस 30 सेकंड लगते हैं।|Keep the routine, and consider adding one new small target next week.=रूटीन जारी रखें और अगले सप्ताह एक छोटा नया लक्ष्य जोड़ें।
 |Account=खाता|Logged in as=लॉग इन:|Switch user=यूज़र बदलें|Appearance=रूप-रंग|Currently using=अभी चालू है|Dark=डार्क|Light=लाइट|mode.=मोड।|Switch to Light=लाइट मोड करें|Switch to Dark=डार्क मोड करें|Reset=रीसेट|Deletes all your targets, progress, XP and expenses for this user.=इस यूज़र के सारे लक्ष्य, प्रगति, XP और खर्च मिट जाएँगे।|Reset everything=सब रीसेट करें
 |Reset all data?=सारा डेटा रीसेट करें?|Final warning=आखिरी चेतावनी|This will erase all your progress.=आपकी सारी प्रगति मिट जाएगी।|This cannot be undone. Everything will be permanently deleted.=इसे वापस नहीं किया जा सकता। सब कुछ हमेशा के लिए मिट जाएगा।|Cancel=रद्द करें|Continue=आगे बढ़ें|Yes, delete all=हाँ, सब मिटाएँ
-|Progress saved!=प्रगति सेव हो गई!|Great work,=बहुत बढ़िया,|You can close this tab or log back in anytime.=आप टैब बंद कर सकते हैं या कभी भी दोबारा लॉग इन करें।|Back to login=लॉगिन पर वापस|RANK PROMOTION=रैंक बढ़ी|Your consistency is forging real momentum. Keep going!=आपकी निरंतरता रंग ला रही है। जारी रखें!|RANK UP!=रैंक अप!|Current rank:=अभी की रैंक:|Perfect Day!=परफ़ेक्ट दिन!`.split('|').forEach(x=>{const i=x.indexOf('=');HI[x.slice(0,i).trim()]=x.slice(i+1).trim()});
+|Progress saved!=प्रगति सेव हो गई!|Great work,=बहुत बढ़िया,|You can close this tab or log back in anytime.=आप टैब बंद कर सकते हैं या कभी भी दोबारा लॉग इन करें।|Back to login=लॉगिन पर वापस|RANK PROMOTION=रैंक बढ़ी|Your consistency is forging real momentum. Keep going!=आपकी निरंतरता रंग ला रही है। जारी रखें!|RANK UP!=रैंक अप!|Current rank:=अभी की रैंक:|Perfect Day!=परफ़ेक्ट दिन!|Games=गेम्स|Mind Training Arena=माइंड ट्रेनिंग एरीना|Train memory, speed, focus and logic. Earn +15 XP per game daily +25 XP for clearing all 4.=मेमोरी, स्पीड, फ़ोकस और लॉजिक ट्रेन करें। हर गेम से रोज़ +15 XP और चारों जीतने पर +25 बोनस XP।|Game XP=गेम XP|Daily Clear=आज का स्कोर|All-Time Wins=कुल जीत|Neural Matrix=न्यूरल मैट्रिक्स|Visual memory=विज़ुअल मेमोरी|Speed Math=स्पीड मैथ|30s mental blitz=30 सेकंड गणित रेस|Stroop Focus=स्ट्रूप फ़ोकस|Impulse control=फ़ोकस नियंत्रण|Logic Vault=लॉजिक वॉल्ट|Daily brain teaser=रोज़ की पहेली`.split('|').forEach(x=>{const i=x.indexOf('=');HI[x.slice(0,i).trim()]=x.slice(i+1).trim()});
 const hw=s=>HI[s]||s;
 const MH={Sun:'रवि',Mon:'सोम',Tue:'मंगल',Wed:'बुध',Thu:'गुरु',Fri:'शुक्र',Sat:'शनि',Jan:'जनवरी',Feb:'फ़रवरी',Mar:'मार्च',Apr:'अप्रैल',May:'मई',Jun:'जून',Jul:'जुलाई',Aug:'अगस्त',Sep:'सितंबर',Oct:'अक्टूबर',Nov:'नवंबर',Dec:'दिसंबर'};
 const RX=[
@@ -492,12 +559,12 @@ function setLang(l){LANG=l;sv('dp_lang',l);document.documentElement.lang=l;r0()}
 function langBtns(){return `<div data-nohi style="display:flex;gap:8px">${[['en','English'],['hi','हिन्दी']].map(([k,n])=>`<button class="${LANG===k?'':'g'}" style="flex:1" aria-pressed="${LANG===k}" onclick="setLang('${k}')">${n}</button>`).join('')}</div>`}
 document.documentElement.lang=LANG;
 function save(){sv('dp_'+U.toLowerCase(),JSON.stringify(S))}
-function login(n){if(TM){clearInterval(TI);TM=null}n=(n||'').trim();if(!n)return;U=n;sv('dp_user',n);sv('dp_last',n);const r=ld('dp_'+n.toLowerCase());S=r?JSON.parse(r):{daily:[{id:uid(),t:'Study 2 hours'},{id:uid(),t:'Take a bath'},{id:uid(),t:'Wash clothes / tidy room'}],start:T,monthly:{},days:{},exp:[],rank:0};S.monthly[MK]=S.monthly[MK]||[];save();_pw={};r0(1)}
-function logout(){if(TM){clearInterval(TI);TM=null}sv('dp_user','');U=null;_pw={};r0(1)}
+function login(n){stopGameTimers();if(TM){clearInterval(TI);TM=null}n=(n||'').trim();if(!n)return;U=n;sv('dp_user',n);sv('dp_last',n);const r=ld('dp_'+n.toLowerCase());S=r?JSON.parse(r):{daily:[{id:uid(),t:'Study 2 hours'},{id:uid(),t:'Take a bath'},{id:uid(),t:'Wash clothes / tidy room'}],start:T,monthly:{},days:{},exp:[],rank:0};S.monthly[MK]=S.monthly[MK]||[];S.gamesDone=S.gamesDone||{};S.gameXP=S.gameXP||0;S.gameBest=S.gameBest||{};S.logicSolved=S.logicSolved||[];save();_pw={};r0(1)}
+function logout(){stopGameTimers();if(TM){clearInterval(TI);TM=null}sv('dp_user','');U=null;_pw={};r0(1)}
 function day(k){return S.days[k]||(S.days[k]={done:[],food:0,money:0,total:0,n:0})}
 function upd(){const d=day(T),ids=S.daily.map(x=>x.id);d.done=d.done.filter(i=>ids.includes(i));d.total=ids.length+2;d.n=d.done.length+d.food+d.money;save()}
 const pct=d=>d&&d.total?Math.round(d.n/d.total*100):0;
-function ST(){const ks=Object.keys(S.days).sort();let xp=0,run=0,best=0;
+function ST(){const ks=Object.keys(S.days).sort();let xp=S.gameXP||0,run=0,best=0;
  if(ks.length){const d=pd(ks[0]),e=pd(T);for(;d<=e;d.setDate(d.getDate()+1)){const k=dk(d),r=S.days[k],p=r&&r.total?r.n/r.total:0;
   if(r){xp+=r.n*10+(r.focus||0)*10;if(r.total&&r.n==r.total)xp+=50}
   if(p>=.6){run++;if(run==7)xp+=200;if(run==30)xp+=550;best=Math.max(best,run)}else if(k!=T)run=0}}
@@ -516,6 +583,7 @@ const ICONS={
   targets:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
   exp:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M16 15h2"/></svg>',
   prog:'<svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg>',
+  games:'<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13" r="1" fill="currentColor"/></svg>',
   set:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>'
 };
 const CAT_META={Food:{c:'#f59e0b',bg:'rgba(245,158,11,.15)',ic:'🍽️'},Travel:{c:'#06b6d4',bg:'rgba(6,182,212,.15)',ic:'🚆'},Study:{c:'#8172ff',bg:'rgba(129,114,255,.16)',ic:'📚'},Bills:{c:'#f43f5e',bg:'rgba(244,63,94,.15)',ic:'⚡'},Fun:{c:'#ec4899',bg:'rgba(236,72,153,.15)',ic:'🎮'},Other:{c:'#10b981',bg:'rgba(16,185,129,.15)',ic:'📦'}};
@@ -554,13 +622,13 @@ for(let r=0;r<4;r++)for(let c=0;c<4;c++){const d=document.createElement('div');d
 const dx=(c-1.5)*(120+Math.random()*160),dy=(r-1.5)*(100+Math.random()*120)+80,rt=(Math.random()-.5)*300;rf(()=>{d.style.transform=`translate(${dx}px,${dy}px) rotate(${rt}deg) scale(.7)`;d.style.opacity=0})}
 for(let i=0;i<28;i++){const p=document.createElement('b');p.className='sp';p.style.background=col;st.appendChild(p);const a=Math.random()*6.28,dd=s*(.6+Math.random()*.9);rf(()=>{p.style.transform=`translate(${Math.cos(a)*dd}px,${Math.sin(a)*dd}px)`;p.style.opacity=0})}
 for(let i=0;i<26;i++){const c=document.createElement('span');c.className='cf';c.style.left=Math.random()*100+'%';c.style.animationDelay=Math.random()*1.5+'s';c.textContent=['⭐','✨','🎉','🔥'][i%4];o.appendChild(c)}}
-function r0(an){const a=$('#app'),tip=$('#hm-tip');if(tip)tip.classList.remove('on');
+function r0(an){stopGameTimers();const a=$('#app'),tip=$('#hm-tip');if(tip)tip.classList.remove('on');
  if(!U){a.innerHTML=`<div class="login-wrap"><div class="login"><div class="logo-orbit"><div class="login-logo">${ICONS.logo}</div></div><h1>Discipline Tracker</h1><p class="mut" style="margin:0 0 20px">Forge unstoppable habits. One day at a time.</p><input type="text" id="un" value="${esc(ld('dp_last')||'')}" placeholder="Enter your username" maxlength="20" onkeydown="if(event.key=='Enter')login(this.value)"><button style="width:100%;margin-top:11px" onclick="login($('#un').value)">Start Journey →</button><div style="margin-top:14px">${langBtns()}</div><div style="margin-top:14px"><small>Progress is stored locally on this device under your name.</small></div><p class="mut" style="font-style:italic;margin:18px 0 0;font-size:13px;padding-top:14px;border-top:1px solid var(--bd2)">“Be honest with yourself, because your progress starts with the truth.”</p></div></div>`;return}
  const st=ST();if(st.ri>(S.rank||0)){const pr=S.rank||0;S.rank=st.ri;save();setTimeout(()=>smash(pr,st.ri),300)}
  const ds=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}).toUpperCase();
  const topbar=`<div class="topbar"><div class="brand"><div class="brand-ic">${ICONS.logo}</div><span>Discipline</span></div><div class="top-r"><div class="hud-pill mono"><span class="live-dot ${TM?'focus':''}"></span><span>${TM?'FOCUSING':ds}</span></div><button class="ibtn" title="Toggle theme" onclick="togTheme()">${isDark()?ICONS.sun:ICONS.moon}</button></div></div>`;
- const v={today:vToday,targets:vTargets,exp:vExp,prog:vProg,set:vSet}[tab]();
- a.innerHTML=topbar+v+`<nav>${[['today',ICONS.today,'Today'],['targets',ICONS.targets,'Targets'],['exp',ICONS.exp,'Expenses'],['prog',ICONS.prog,'Progress'],['set',ICONS.set,'Settings']].map(t=>`<button class="${tab==t[0]?'on':''}" onclick="if(tab!='${t[0]}'){tab='${t[0]}';r0(1)}">${t[1]}<span>${t[2]}</span></button>`).join('')}</nav>`;
+ const v={today:vToday,targets:vTargets,exp:vExp,prog:vProg,games:vGames,set:vSet}[tab]();
+ a.innerHTML=topbar+v+`<nav>${[['today',ICONS.today,'Today'],['targets',ICONS.targets,'Targets'],['exp',ICONS.exp,'Expenses'],['prog',ICONS.prog,'Progress'],['games',ICONS.games,'Games'],['set',ICONS.set,'Settings']].map(t=>`<button class="${tab==t[0]?'on':''}" onclick="if(tab!='${t[0]}'){tab='${t[0]}';r0(1)}">${t[1]}<span>${t[2]}</span></button>`).join('')}</nav>`;
  document.querySelectorAll('[data-b]').forEach(b=>{const k=b.dataset.b,w=b.style.width,prev=!an&&_pw[k]!==undefined?_pw[k]:'0%';b.style.width=prev;_pw[k]=w;requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.width=w))});
  if(an){window.scrollTo({top:0,behavior:'smooth'});[...a.children].forEach((e,i)=>{if(e.tagName!='NAV'&&!e.classList.contains('topbar')){e.classList.add('in');e.style.animationDelay=(i-1)*.055+'s'}});document.querySelectorAll('.sq').forEach((s,i)=>{s.style.animation=s.classList.contains('t')?'sqp .38s cubic-bezier(.34,1.56,.64,1) backwards,todayPulse 2.2s ease-in-out .5s infinite':'sqp .38s cubic-bezier(.34,1.56,.64,1) backwards';s.style.animationDelay=s.classList.contains('t')?Math.min(i*4,420)+'ms,.5s':Math.min(i*4,420)+'ms'})}}
 function vToday(){upd();const d=day(T),st=ST(),p=pct(d),nr=RANKS[st.ri+1],rk=RANKS[st.ri];
@@ -580,7 +648,7 @@ function sparks(r,txt){const f=document.createElement('div');f.className='xp-pop
  const cols=['#8172ff','#00ebd8','#fbbf24','#10b981'];for(let i=0;i<10;i++){const p=document.createElement('span'),a=(Math.PI*2*i)/10+(Math.random()-.5)*.35,dist=24+Math.random()*24;p.className='ptc';p.style.cssText=`left:${r.left+10}px;top:${r.top+10}px;background:${cols[i%cols.length]};--dx:${Math.cos(a)*dist}px;--dy:${Math.sin(a)*dist}px`;document.body.appendChild(p);setTimeout(()=>p.remove(),650)}}
 function fx(id){const e=$('#c_'+id);if(!e||!e.checked)return;sparks(e.getBoundingClientRect(),'+10 XP');const d=day(T);if(d.total&&d.n==d.total)burst()}
 function burst(){launchConfetti(110);const L=document.createElement('div');L.id='fxl';L.innerHTML='<div style="position:fixed;top:22%;left:50%;transform:translateX(-50%);padding:16px 28px;border-radius:22px;background:var(--card-s);border:1px solid var(--bd);box-shadow:0 24px 60px rgba(0,0,0,.5);backdrop-filter:blur(16px);text-align:center;font-size:22px;font-weight:800;color:var(--tx);animation:modalIn .5s cubic-bezier(.22,1.4,.36,1)">🏆 Perfect Day! <span style="color:var(--ac2)">+50 XP</span></div>';document.body.appendChild(L);setTimeout(()=>L.remove(),3200)}
-function saveExit(){if(TM){clearInterval(TI);TM=null}save();const n=U,st=ST();sv('dp_user','');U=null;S=null;_pw={};r0(1);const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="modal-card"><div style="font-size:56px;margin-bottom:8px;animation:cbPop .6s">✅</div><h2 style="margin:0 0 6px">Progress saved!</h2><p class="mut" style="margin:0 0 18px">Great work, <b>${esc(n)}</b>.<br><span class="mono">LVL ${st.lv} · 🔥 ${st.cur}d streak · ${st.xp} XP</span><br><small>You can close this tab or log back in anytime.</small></p><button style="width:100%" onclick="this.closest('.ov').remove()">Back to login</button></div>`;document.body.appendChild(o)}
+function saveExit(){stopGameTimers();if(TM){clearInterval(TI);TM=null}save();const n=U,st=ST();sv('dp_user','');U=null;S=null;_pw={};r0(1);const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="modal-card"><div style="font-size:56px;margin-bottom:8px;animation:cbPop .6s">✅</div><h2 style="margin:0 0 6px">Progress saved!</h2><p class="mut" style="margin:0 0 18px">Great work, <b>${esc(n)}</b>.<br><span class="mono">LVL ${st.lv} · 🔥 ${st.cur}d streak · ${st.xp} XP</span><br><small>You can close this tab or log back in anytime.</small></p><button style="width:100%" onclick="this.closest('.ov').remove()">Back to login</button></div>`;document.body.appendChild(o)}
 let TM=null,TI=null,FM='';
 function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function timerCard(){const d=day(T),left=TM?Math.max(0,Math.ceil((TM.end-Date.now())/1000)):1800,m=FM,circ=477.52,off=(circ*(left/1800)).toFixed(2);FM='';
@@ -629,6 +697,323 @@ function vProg(){const cells=[];let act=0,grn=0;for(let i=139;i>=0;i--){const k=
 <div class="leg"><span><i style="background:var(--gr)"></i>Above 75%</span><span><i style="background:var(--ye)"></i>50–75%</span><span><i style="background:var(--rd)"></i>Below 50%</span><span><i style="background:var(--bd2)"></i>No data</span></div></div>
 <div class="card"><h3>Ranks</h3><div class="ranks-grid">${RANKS.map((r,i)=>`<div class="rk ${i<=st.ri?'got':'lock'} ${i===st.ri?'cur':''}" style="--rc:${r[3]}">${i===st.ri?'<span class="rk-tag mono">NOW</span>':i>st.ri?'<span class="rk-lock">🔒</span>':''}${badge(i,64)}<div style="font-weight:700;font-size:13px;margin-top:8px">${r[0]}</div><small class="mono">${r[1]}d streak</small></div>`).join('')}</div></div>
 <div class="card"><h3>💡 This week's suggestions</h3>${sugg().map(s=>`<div class="sug">${s}</div>`).join('')}</div>`}
+
+const G_LIST=[
+ {id:'matrix',ic:'💠',name:'Neural Matrix',sub:'Visual memory',goal:'Reach Lvl 3'},
+ {id:'math',ic:'⚡',name:'Speed Math',sub:'30s mental blitz',goal:'8+ correct'},
+ {id:'stroop',ic:'🎯',name:'Stroop Focus',sub:'Impulse control',goal:'10+ correct'},
+ {id:'logic',ic:'🧩',name:'Logic Vault',sub:'Daily brain teaser',goal:'Solve today’s'}
+];
+const LOGIC_BANK=[
+ {q:'What comes next: 2, 6, 12, 20, 30, __?',opts:['36','40','42','44'],a:2,why:'Differences grow by +2 each step: +4, +6, +8, +10, then +12 → 42.'},
+ {q:'A clock shows 3:15. What is the smaller angle between the hour and minute hands?',opts:['0°','7.5°','15°','22.5°'],a:1,why:'At 3:15 the minute hand is at 90° and the hour hand has moved a quarter of 30° past 3 (97.5°). Difference: 7.5°.'},
+ {q:'If all Bloops are Razzies and all Razzies are Lazzies, are all Bloops definitely Lazzies?',opts:['Yes','No','Cannot say','Only some'],a:0,why:'Yes. The relationship is transitive: Bloop → Razzy → Lazzy.'},
+ {q:'You overtake the person in 2nd place in a race. What position are you now in?',opts:['1st','2nd','3rd','It depends'],a:1,why:'You take the exact position of the person you overtook: 2nd place.'},
+ {q:'A farmer has 17 sheep. All but 9 run away. How many remain?',opts:['8','9','17','0'],a:1,why:'“All but 9” literally means 9 sheep remain.'},
+ {q:'A bat and ball cost ₹110 together. The bat costs ₹100 more than the ball. What does the ball cost?',opts:['₹5','₹10','₹15','₹20'],a:0,why:'Ball = ₹5 and Bat = ₹105. ₹105 − ₹5 = ₹100, and ₹105 + ₹5 = ₹110.'},
+ {q:'What comes next: 1, 1, 2, 3, 5, 8, 13, __?',opts:['18','20','21','24'],a:2,why:'Fibonacci sequence: each number is the sum of the two before it (8 + 13 = 21).'},
+ {q:'5 machines take 5 minutes to make 5 widgets. How long would 100 machines take to make 100 widgets?',opts:['1 minute','5 minutes','20 minutes','100 minutes'],a:1,why:'Each machine makes 1 widget in 5 minutes, so 100 machines working in parallel take 5 minutes.'},
+ {q:'A lily pad doubles in size each day. On day 30 it covers the whole pond. On which day was it half full?',opts:['Day 15','Day 20','Day 28','Day 29'],a:3,why:'Since it doubles every day, it had to be half full on the day right before Day 30: Day 29.'},
+ {q:'If 3 cats catch 3 mice in 3 minutes, how many cats are needed to catch 100 mice in 100 minutes?',opts:['1 cat','3 cats','33 cats','100 cats'],a:1,why:'1 cat catches 1 mouse every 3 minutes, so 3 cats catch 1 mouse per minute — 100 mice in 100 minutes.'},
+ {q:'Which letter comes next: J, F, M, A, M, J, J, __?',opts:['A','S','O','N'],a:0,why:'First letters of the months: Jan, Feb, Mar, Apr, May, Jun, Jul, August (A).'},
+ {q:'Find the odd one out: 16, 25, 36, 48, 64',opts:['16','25','48','64'],a:2,why:'16 (4²), 25 (5²), 36 (6²), and 64 (8²) are perfect squares; 48 is not.'},
+ {q:'If it takes 12 minutes to saw a log into 4 pieces, how long does it take to saw it into 6 pieces?',opts:['18 min','20 min','24 min','16 min'],a:1,why:'4 pieces need 3 cuts (4 min per cut). 6 pieces need 5 cuts: 5 × 4 = 20 minutes.'},
+ {q:'What number is missing: 3, 9, 27, __, 243?',opts:['54','72','81','108'],a:2,why:'Each term is multiplied by 3: 27 × 3 = 81.'},
+ {q:'A snail climbs 3m up a 10m wall each day and slips 2m each night. On which day does it reach the top?',opts:['Day 7','Day 8','Day 9','Day 10'],a:1,why:'After 7 days/nights it is at 7m. On Day 8 it climbs 3m to reach 10m before nightfall!'},
+ {q:'If you write all numbers from 1 to 100, how many times do you write the digit 9?',opts:['10','11','19','20'],a:3,why:'10 times in the ones place (9, 19…99) + 10 times in the tens place (90…99) = 20.'}
+];
+const ST_COLS=[{k:'RED',hex:'#ef4444'},{k:'BLUE',hex:'#3b82f6'},{k:'GREEN',hex:'#10b981'},{k:'GOLD',hex:'#f59e0b'}];
+let MX={lvl:1,lives:3,phase:'idle',targets:[],hits:[],lock:false};
+let MA={active:false,score:0,correct:0,streak:0,left:30,q:null,lock:false};
+let SR={active:false,correct:0,total:0,streak:0,left:25,word:0,ink:1,lock:false};
+let LG={idx:-1};
+
+function stopGameTimers(){
+ if(G_INT){clearInterval(G_INT);G_INT=null}
+ while(G_TO.length)clearTimeout(G_TO.pop());
+ MA.active=false;MA.lock=false;SR.active=false;SR.lock=false;MX.lock=false;
+}
+function gLater(fn,ms){const t=setTimeout(fn,ms);G_TO.push(t);return t}
+function dailyLogicIdx(){let h=0;for(let i=0;i<T.length;i++)h=(h*31+T.charCodeAt(i))%LOGIC_BANK.length;return h}
+function gameDone(id){return !!(S&&S.gamesDone&&S.gamesDone[T+'_'+id])}
+function setBest(id,val){S.gameBest=S.gameBest||{};if((S.gameBest[id]||0)<val){S.gameBest[id]=val;save();refreshArenaMeta();return true}return false}
+function arenaBurst(){
+ const L=document.createElement('div');L.id='fxl';
+ L.innerHTML='<div style="position:fixed;top:22%;left:50%;transform:translateX(-50%);padding:16px 28px;border-radius:22px;background:var(--card-s);border:1px solid var(--bd);box-shadow:0 24px 60px rgba(0,0,0,.5);backdrop-filter:blur(16px);text-align:center;font-size:21px;font-weight:800;color:var(--tx);animation:modalIn .5s cubic-bezier(.22,1.4,.36,1)">🧠 Full Arena Cleared! <span style="color:var(--ac2)">+25 Bonus XP</span></div>';
+ document.body.appendChild(L);setTimeout(()=>L.remove(),3200);
+}
+function awardGame(id,el){
+ if(gameDone(id))return false;
+ S.gamesDone=S.gamesDone||{};S.gamesDone[T+'_'+id]=1;S.gameXP=(S.gameXP||0)+15;
+ let bonus=false;
+ if(G_LIST.every(g=>gameDone(g.id))&&!gameDone('bonus4')){S.gamesDone[T+'_bonus4']=1;S.gameXP+=25;bonus=true}
+ save();
+ if(el)sparks(el.getBoundingClientRect(),bonus?'+40 XP!':'+15 XP');
+ launchConfetti(bonus?120:55);
+ if(bonus)arenaBurst();
+ refreshArenaMeta();
+ return true;
+}
+function refreshArenaMeta(){
+ const done4=G_LIST.filter(g=>gameDone(g.id)).length;
+ const xp=$('#arena-xp'),dc=$('#arena-daily'),wn=$('#arena-wins'),bn=$('#arena-bonus');
+ if(xp)xp.textContent=S.gameXP||0;
+ if(dc)dc.textContent=done4+'/4';
+ if(wn)wn.textContent=Object.keys(S.gamesDone||{}).length;
+ if(bn){
+  bn.className='arena-bonus'+(done4===4?' done':'');
+  bn.innerHTML=done4===4?'<span>🏆 All 4 daily games cleared!</span><span class="mono">+25 BONUS XP</span>':`<span>Clear all 4 games today for a bonus</span><b class="mono" style="color:var(--ac2)">+25 XP</b>`;
+ }
+ G_LIST.forEach(g=>{
+  const b=$('#gbadge_'+g.id);
+  if(b){const ok=gameDone(g.id);b.className='g-badge mono '+(ok?'done':'xp');b.textContent=ok?'DONE ✓':'+15 XP'}
+  const sb=$('#gsub_'+g.id);if(sb)sb.textContent=bestLabel(g.id);
+ });
+}
+function pickGame(id){
+ if(G_CUR===id)return;
+ stopGameTimers();G_CUR=id;
+ document.querySelectorAll('.g-pick').forEach(b=>b.classList.toggle('on',b.dataset.g===id));
+ renderStage();
+}
+function bestLabel(id){
+ const b=(S&&S.gameBest&&S.gameBest[id])||0;
+ if(id==='matrix')return b?'Best: Lvl '+b:'Unranked';
+ if(id==='math')return b?'Best: '+b+' pts':'No score yet';
+ if(id==='stroop')return b?'Best: '+b+' hits':'No score yet';
+ const sv=(S&&S.logicSolved)?S.logicSolved.length:0;
+ return `Solved: ${sv}/${LOGIC_BANK.length}`;
+}
+
+/* 1. Neural Matrix */
+function mxStage(){
+ const best=(S.gameBest&&S.gameBest.matrix)||0;
+ return `<div class="stage-hd"><div><h3 style="margin:0">💠 Neural Matrix</h3><small class="mut">Memorize the glowing tiles, then tap them back. Reach Level 3 to claim +15 XP.</small></div><div class="stage-meta"><span class="stage-pill mono" data-nohi id="mx-lvl">LVL 1</span><span class="stage-pill mono" data-nohi id="mx-lives">❤️❤️❤️</span>${best?`<span class="stage-pill mono">BEST LVL ${best}</span>`:''}</div></div>
+ <div id="mx-body" data-nohi><div class="blitz-prompt"><div style="font-size:34px">💠</div><b>Sharpen Visual Recall</b><small class="mut">3×3 → 4×4 → 5×5 progressive grid · 3 lives</small></div><button style="width:100%" onclick="mxStart()">▶ Start Matrix</button></div>
+ <div id="mx-status" class="game-status">${gameDone('matrix')?'Today’s +15 XP claimed · Play anytime to beat your record!':'Reach Level 3 to earn +15 XP.'}</div>`;
+}
+function mxStart(){stopGameTimers();MX={lvl:1,lives:3,phase:'idle',targets:[],hits:[],lock:false};mxRound()}
+function mxRound(){
+ const cols=MX.lvl<=2?3:MX.lvl<=5?4:5,total=cols*cols,cnt=MX.lvl===1?3:MX.lvl===2?4:Math.min(11,MX.lvl+2);
+ const pool=[...Array(total).keys()];
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ MX.targets=pool.slice(0,cnt);MX.hits=[];MX.phase='show';MX.lock=true;
+ const lv=$('#mx-lvl'),li=$('#mx-lives'),bd=$('#mx-body'),st=$('#mx-status');
+ if(!bd)return;
+ if(lv)lv.textContent='LVL '+MX.lvl;
+ if(li)li.textContent='❤️'.repeat(MX.lives)+'🖤'.repeat(3-MX.lives);
+ bd.innerHTML=`<div class="mx-board" style="grid-template-columns:repeat(${cols},1fr)">${[...Array(total)].map((_,i)=>`<button class="mx-tile ${MX.targets.includes(i)?'lit':''}" data-i="${i}" onclick="mxTap(${i},this)" disabled></button>`).join('')}</div>`;
+ if(st){st.style.color='var(--ac2)';st.textContent=`Memorize ${cnt} tiles…`}
+ const showMs=Math.max(850,1450-MX.lvl*70);
+ gLater(()=>{
+  if(!$('#mx-body'))return;
+  MX.phase='play';MX.lock=false;
+  document.querySelectorAll('.mx-tile').forEach(b=>{b.classList.remove('lit');b.disabled=false});
+  if(st){st.style.color='var(--mut)';st.textContent=`Tap the ${cnt} tiles (0/${cnt})`}
+ },showMs);
+}
+function mxTap(i,btn){
+ if(MX.phase!=='play'||MX.lock||MX.hits.includes(i))return;
+ const st=$('#mx-status');
+ if(MX.targets.includes(i)){
+  MX.hits.push(i);btn.classList.add('hit');
+  if(MX.hits.length===MX.targets.length){
+   MX.lock=true;setBest('matrix',MX.lvl);
+   let msg=`Level ${MX.lvl} cleared!`;
+   if(MX.lvl===2){
+    const fresh=awardGame('matrix',btn);
+    if(fresh)msg='Level 3 reached! +15 XP earned!';
+   }
+   MX.lvl++;
+   if(st){st.style.color='var(--gr)';st.textContent=msg+' Advancing…'}
+   gLater(mxRound,800);
+  }else if(st){st.style.color='var(--mut)';st.textContent=`Tap the ${MX.targets.length} tiles (${MX.hits.length}/${MX.targets.length})`}
+ }else{
+  btn.classList.add('miss');MX.lives--;MX.lock=true;
+  const li=$('#mx-lives');if(li)li.textContent='❤️'.repeat(Math.max(0,MX.lives))+'🖤'.repeat(3-Math.max(0,MX.lives));
+  if(MX.lives<=0){
+   MX.phase='over';
+   document.querySelectorAll('.mx-tile').forEach(b=>{b.disabled=true;if(MX.targets.includes(+b.dataset.i))b.classList.add('lit')});
+   if(st){st.style.color='var(--rd)';st.textContent=`Out of lives at Level ${MX.lvl}.`}
+   const bd=$('#mx-body');if(bd)bd.insertAdjacentHTML('beforeend',`<button style="width:100%;margin-top:8px" onclick="mxStart()">↻ Play Again</button>`);
+  }else{
+   if(st){st.style.color='var(--ye)';st.textContent=`Missed! ${MX.lives} ${MX.lives===1?'life':'lives'} left — watch closely…`}
+   gLater(mxRound,850);
+  }
+ }
+}
+
+/* 2. Speed Math Blitz */
+function maStage(){
+ const best=(S.gameBest&&S.gameBest.math)||0;
+ return `<div class="stage-hd"><div><h3 style="margin:0">⚡ Speed Math Blitz</h3><small class="mut">Solve as many as possible in 30s. Hit 8+ correct to claim +15 XP.</small></div><div class="stage-meta"><span class="stage-pill mono" data-nohi id="ma-time">30.0s</span><span class="stage-pill mono" data-nohi id="ma-score">0 PTS</span>${best?`<span class="stage-pill mono">BEST ${best}</span>`:''}</div></div>
+ <div id="ma-body" data-nohi><div class="blitz-prompt"><div style="font-size:34px">⚡</div><b>30-Second Mental Sprint</b><small class="mut">Combos multiply points · Keys 1–4 supported</small></div><button style="width:100%" onclick="maStart()">▶ Start 30s Blitz</button></div>
+ <div id="ma-status" class="game-status">${gameDone('math')?'Today’s +15 XP claimed · Chase a higher score!':'Score 8+ correct answers in 30 seconds for +15 XP.'}</div>`;
+}
+function maGen(streak){
+ const r=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+ const maxT=streak>=2?5:4,t=r(0,maxT-1);
+ let text='',ans=0;
+ if(t===0){const a=r(12,68),b=r(11,59);ans=a+b;text=`${a} + ${b}`}
+ else if(t===1){const b=r(11,48),ans0=r(12,55);ans=ans0;text=`${b+ans0} − ${b}`}
+ else if(t===2){const a=r(3,14),b=r(3,12);ans=a*b;text=`${a} × ${b}`}
+ else if(t===3){const b=r(3,12),q=r(3,15);ans=q;text=`${b*q} ÷ ${b}`}
+ else{const a=r(11,39),x=r(8,36);ans=x;text=`${a} + ? = ${a+x}`}
+ const set=new Set([ans]);
+ const offs=[-10,10,-2,2,-1,1,-3,3,-4,4,5,-5];
+ while(set.size<4){const d=offs[r(0,offs.length-1)],c=ans+d;if(c>0&&c!==ans)set.add(c)}
+ const opts=[...set];
+ for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
+ return{text,ans,opts};
+}
+function maStart(){
+ stopGameTimers();
+ MA={active:true,score:0,correct:0,streak:0,left:30,q:maGen(0)};
+ const end=Date.now()+30000;
+ maRenderQ();
+ G_INT=setInterval(()=>{
+  if(!MA.active)return;
+  const rem=Math.max(0,(end-Date.now())/1000);MA.left=rem;
+  const te=$('#ma-time'),bar=$('#ma-bar');
+  if(te)te.textContent=rem.toFixed(1)+'s';
+  if(bar){bar.style.width=(rem/30*100).toFixed(1)+'%';bar.classList.toggle('low',rem<=7)}
+  if(rem<=0)maFinish();
+ },80);
+}
+function maRenderQ(){
+ MA.lock=false;
+ const bd=$('#ma-body'),sc=$('#ma-score'),st=$('#ma-status');if(!bd)return;
+ if(sc)sc.textContent=MA.score+' PTS';
+ bd.innerHTML=`<div class="stage-bar"><i id="ma-bar" style="width:${(MA.left/30*100).toFixed(1)}%"></i></div>
+ <div class="blitz-prompt"><div class="mut mono" style="font-size:12px">${MA.streak>=2?'🔥 '+MA.streak+'x STREAK':'CORRECT: '+MA.correct}</div><div class="blitz-q mono">${MA.q.text}</div></div>
+ <div class="opt-grid">${MA.q.opts.map((o,i)=>`<button class="g opt-btn mono" data-k="${i}" onclick="maAns(${i},this)">${o}</button>`).join('')}</div>`;
+ if(st){st.style.color='var(--mut)';st.textContent=`Target: 8+ correct (${MA.correct}/8)`}
+}
+function maAns(i,btn){
+ if(!MA.active||MA.lock)return;
+ MA.lock=true;
+ const ok=MA.q.opts[i]===MA.q.ans;
+ if(ok){MA.correct++;MA.streak++;MA.score+=10+Math.min(20,(MA.streak-1)*3);btn.classList.add('ok')}
+ else{MA.streak=0;btn.classList.add('bad')}
+ MA.q=maGen(MA.streak);
+ gLater(()=>{if(MA.active)maRenderQ()},ok?110:210);
+}
+function maFinish(){
+ stopGameTimers();
+ const newBest=setBest('math',MA.score),bd=$('#ma-body'),st=$('#ma-status');
+ if(!bd)return;
+ let xpMsg=MA.correct>=8?(awardGame('math',bd)?'🎉 8+ solved! +15 XP earned!':'✅ 8+ solved! Today’s XP already claimed.'):`Solved ${MA.correct}/8 — reach 8 to earn +15 XP!`;
+ bd.innerHTML=`<div class="blitz-prompt"><div class="mono mut" style="font-size:12px">${newBest?'🏆 NEW HIGH SCORE!':'BLITZ COMPLETE'}</div><div class="blitz-q mono">${MA.score} PTS</div><div class="mut">${MA.correct} correct · Best: ${S.gameBest.math||MA.score} pts</div></div><button style="width:100%" onclick="maStart()">↻ Play Again</button>`;
+ if(st){st.style.color=MA.correct>=8?'var(--gr)':'var(--ye)';st.textContent=xpMsg}
+}
+
+/* 3. Stroop Focus */
+function srStage(){
+ const best=(S.gameBest&&S.gameBest.stroop)||0;
+ return `<div class="stage-hd"><div><h3 style="margin:0">🎯 Stroop Focus</h3><small class="mut">Tap the <b>INK COLOR</b>, ignore what the word says! Score 10+ in 25s for +15 XP.</small></div><div class="stage-meta"><span class="stage-pill mono" data-nohi id="sr-time">25.0s</span><span class="stage-pill mono" data-nohi id="sr-hits">0 HITS</span>${best?`<span class="stage-pill mono">BEST ${best}</span>`:''}</div></div>
+ <div id="sr-body" data-nohi><div class="blitz-prompt"><div class="stroop-word" style="color:#10b981">RED</div><small class="mut">Example: word says RED, ink is GREEN → tap GREEN</small></div><button style="width:100%" onclick="srStart()">▶ Start Focus Test</button></div>
+ <div id="sr-status" class="game-status">${gameDone('stroop')?'Today’s +15 XP claimed · Beat your reaction record!':'Hit 10+ correct in 25 seconds for +15 XP.'}</div>`;
+}
+function srNext(){
+ SR.word=Math.floor(Math.random()*4);
+ if(Math.random()<0.78){const others=[0,1,2,3].filter(x=>x!==SR.word);SR.ink=others[Math.floor(Math.random()*others.length)]}
+ else SR.ink=SR.word;
+ SR.lock=false;
+ srRender();
+}
+function srStart(){
+ stopGameTimers();
+ SR={active:true,correct:0,total:0,streak:0,left:25,word:0,ink:1,lock:false};
+ const end=Date.now()+25000;
+ srNext();
+ G_INT=setInterval(()=>{
+  if(!SR.active)return;
+  const rem=Math.max(0,(end-Date.now())/1000);SR.left=rem;
+  const te=$('#sr-time'),bar=$('#sr-bar');
+  if(te)te.textContent=rem.toFixed(1)+'s';
+  if(bar){bar.style.width=(rem/25*100).toFixed(1)+'%';bar.classList.toggle('low',rem<=6)}
+  if(rem<=0)srFinish();
+ },80);
+}
+function srRender(){
+ const bd=$('#sr-body'),ht=$('#sr-hits'),st=$('#sr-status');if(!bd)return;
+ if(ht)ht.textContent=SR.correct+' HITS';
+ bd.innerHTML=`<div class="stage-bar"><i id="sr-bar" style="width:${(SR.left/25*100).toFixed(1)}%"></i></div>
+ <div class="blitz-prompt"><div class="mut mono" style="font-size:11.5px;letter-spacing:.08em">TAP THE INK COLOR ${SR.streak>=3?'· 🔥 '+SR.streak+'x':''}</div><div class="stroop-word" style="color:${ST_COLS[SR.ink].hex}">${ST_COLS[SR.word].k}</div></div>
+ <div class="opt-grid">${ST_COLS.map((c,i)=>`<button class="g opt-btn" data-k="${i}" onclick="srTap(${i},this)"><span class="c-dot" style="background:${c.hex}"></span><span>${c.k}</span></button>`).join('')}</div>`;
+ if(st){st.style.color='var(--mut)';st.textContent=`Target: 10+ hits (${SR.correct}/10)`}
+}
+function srTap(i,btn){
+ if(!SR.active||SR.lock)return;
+ SR.lock=true;SR.total++;
+ const ok=i===SR.ink;
+ if(ok){SR.correct++;SR.streak++;btn.classList.add('ok')}
+ else{SR.streak=0;btn.classList.add('bad')}
+ gLater(()=>{if(SR.active)srNext()},ok?110:210);
+}
+function srFinish(){
+ stopGameTimers();
+ const acc=SR.total?Math.round(SR.correct/SR.total*100):0,newBest=setBest('stroop',SR.correct),bd=$('#sr-body'),st=$('#sr-status');
+ if(!bd)return;
+ let xpMsg=SR.correct>=10?(awardGame('stroop',bd)?'🎉 10+ hits! +15 XP earned!':'✅ 10+ hits! Today’s XP already claimed.'):`Got ${SR.correct}/10 — hit 10+ to earn +15 XP!`;
+ bd.innerHTML=`<div class="blitz-prompt"><div class="mono mut" style="font-size:12px">${newBest?'🏆 NEW RECORD!':'FOCUS TEST COMPLETE'}</div><div class="blitz-q mono">${SR.correct} HITS</div><div class="mut">${acc}% accuracy · Best: ${S.gameBest.stroop||SR.correct} hits</div></div><button style="width:100%" onclick="srStart()">↻ Play Again</button>`;
+ if(st){st.style.color=SR.correct>=10?'var(--gr)':'var(--ye)';st.textContent=xpMsg}
+}
+
+/* 4. Logic & Pattern Vault */
+function lgStage(){
+ const dIdx=dailyLogicIdx();
+ if(LG.idx<0)LG.idx=dIdx;
+ const q=LOGIC_BANK[LG.idx],isDaily=LG.idx===dIdx,solved=(S.logicSolved||[]).includes(LG.idx);
+ return `<div class="stage-hd"><div><h3 style="margin:0">🧩 Logic Vault</h3><small class="mut">${isDaily?'Today’s Daily Challenge (+15 XP)':'Practice Puzzle · Explore all '+LOGIC_BANK.length}</small></div><div class="stage-meta"><span class="stage-pill mono">#${LG.idx+1}/${LOGIC_BANK.length}</span>${isDaily?'<span class="stage-pill mono" style="color:var(--ac2)">DAILY</span>':''}</div></div>
+ <div class="logic-q">${q.q}</div>
+ <div class="opt-grid" id="lg-opts">${q.opts.map((o,i)=>`<button class="g opt-btn" data-k="${i}" onclick="lgAns(${i},this)">${o}</button>`).join('')}</div>
+ <div id="lg-why"></div>
+ <div style="display:flex;gap:8px;margin-top:12px"><button class="g" style="flex:1" onclick="lgStep(-1)">← Prev</button><button class="g" style="flex:1" onclick="lgStep(1)">Next Puzzle →</button></div>
+ <div id="lg-status" class="game-status">${isDaily&&gameDone('logic')?'Today’s +15 XP claimed · Keep solving for fun!':solved?'Already solved before — try it again!':'Select the best answer.'}</div>`;
+}
+function lgStep(d){LG.idx=(LG.idx+d+LOGIC_BANK.length)%LOGIC_BANK.length;renderStage()}
+function lgAns(i,btn){
+ const q=LOGIC_BANK[LG.idx],dIdx=dailyLogicIdx(),st=$('#lg-status');
+ if(i===q.a){
+  btn.classList.add('ok');
+  document.querySelectorAll('#lg-opts button').forEach(b=>b.disabled=true);
+  S.logicSolved=S.logicSolved||[];if(!S.logicSolved.includes(LG.idx)){S.logicSolved.push(LG.idx);save();refreshArenaMeta()}
+  const wy=$('#lg-why');if(wy)wy.innerHTML=`<div class="logic-why">💡 ${q.why}</div>`;
+  let msg='Correct!';
+  if(LG.idx===dIdx){msg=awardGame('logic',btn)?'Daily challenge solved! +15 XP earned!':'Correct! Today’s +15 XP already claimed.'}
+  else msg='Correct! Try the next puzzle or switch to Daily.';
+  if(st){st.style.color='var(--gr)';st.textContent=msg}
+ }else{
+  btn.classList.add('bad');btn.disabled=true;
+  if(st){st.style.color='var(--rd)';st.textContent='Not quite — eliminate that one and try again!'}
+ }
+}
+
+function renderStage(){
+ const el=$('#game-stage');if(!el)return;
+ el.innerHTML={matrix:mxStage,math:maStage,stroop:srStage,logic:lgStage}[G_CUR]();
+}
+function vGames(){
+ const done4=G_LIST.filter(g=>gameDone(g.id)).length;
+ if(gameDone(G_CUR)&&MX.phase==='idle'&&!MA.active&&!SR.active&&LG.idx<0){const todo=G_LIST.find(g=>!gameDone(g.id));if(todo)G_CUR=todo.id}
+ return `<div class="card arena-hero"><h3><span>🧠 Mind Training Arena</span><small class="mono">+15 XP / GAME</small></h3>
+ <p class="mut" style="margin:0">Train memory, speed, focus and logic. Earn +15 XP per game daily +25 XP for clearing all 4.</p>
+ <div class="arena-stats">
+  <div class="arena-stat"><b class="mono" id="arena-xp">${S.gameXP||0}</b><small>Game XP</small></div>
+  <div class="arena-stat"><b class="mono" id="arena-daily" style="color:var(--ac2)">${done4}/4</b><small>Daily Clear</small></div>
+  <div class="arena-stat"><b class="mono" id="arena-wins">${Object.keys(S.gamesDone||{}).length}</b><small>All-Time Wins</small></div>
+ </div>
+ <div id="arena-bonus" class="arena-bonus ${done4===4?'done':''}">${done4===4?'<span>🏆 All 4 daily games cleared!</span><span class="mono">+25 BONUS XP</span>':`<span>Clear all 4 games today for a bonus</span><b class="mono" style="color:var(--ac2)">+25 XP</b>`}</div>
+ </div>
+ <div class="game-grid">${G_LIST.map(g=>{const ok=gameDone(g.id);return `<button class="g-pick ${G_CUR===g.id?'on':''}" data-g="${g.id}" onclick="pickGame('${g.id}')"><div class="g-pick-top"><span class="g-pick-ic">${g.ic}</span><span id="gbadge_${g.id}" class="g-badge mono ${ok?'done':'xp'}">${ok?'DONE ✓':'+15 XP'}</span></div><div class="g-pick-title">${g.name}</div><div class="g-pick-sub">${g.sub} · <span id="gsub_${g.id}" class="mono">${bestLabel(g.id)}</span></div></button>`}).join('')}</div>
+ <div id="game-stage" class="card stage-card">${{matrix:mxStage,math:maStage,stroop:srStage,logic:lgStage}[G_CUR]()}</div>`;
+}
+document.addEventListener('keydown',e=>{
+ if(tab!=='games'||!U)return;
+ const k='1234'.indexOf(e.key);if(k<0)return;
+ const b=document.querySelector(`#game-stage [data-k="${k}"]`);if(b&&!b.disabled)b.click();
+});
 function vSet(){return `<div class="card"><h3>Account</h3><p style="margin:0 0 14px">Logged in as <b>${esc(U)}</b></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="saveExit()">💾 Save & exit</button><button class="g" onclick="logout()">Switch user</button></div></div>
 <div class="card"><h3 data-nohi>🌐 Language / भाषा</h3>${langBtns()}</div>
 <div class="card"><h3>Appearance</h3><p class="mut" style="margin:0 0 12px">Currently using <b>${isDark()?'Dark':'Light'}</b> mode.</p><button class="g" onclick="togTheme()">${isDark()?'☀️ Switch to Light':'🌙 Switch to Dark'}</button></div>
